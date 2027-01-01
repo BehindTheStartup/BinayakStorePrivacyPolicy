@@ -4,8 +4,7 @@ This repository contains legal compliance pages for the Binayak Store mobile app
 
 ## Pages
 
-- **Privacy Policy (Customer app):** https://behindthestartup.github.io/BinayakStorePrivacyPolicy/privacy-policy.html
-  - Same page, second address: https://behindthestartup.github.io/BinayakStorePrivacyPolicy/customer-privacy-policy.html (keep both files identical)
+- **Privacy Policy:** https://behindthestartup.github.io/BinayakStorePrivacyPolicy/privacy-policy.html
 - **Account & Data Deletion:** https://behindthestartup.github.io/BinayakStorePrivacyPolicy/account-deletion.html
 
 ## Publishing
