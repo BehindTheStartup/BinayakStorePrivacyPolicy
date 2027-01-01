@@ -55,7 +55,7 @@
     margin: 8px 0 0;
     padding-left: 20px;
   }
-  select, input[type="email"], textarea {
+  select, input[type="text"], textarea {
     width: 100%;
     padding: 11px 12px;
     border: 1px solid var(--border);
@@ -103,7 +103,7 @@
 <body>
 <div class="wrap">
   <h1>Account & Data Deletion Request</h1>
-  <p class="subtitle">Request deletion of your account and associated data from Binayak's apps — no login or app install required.</p>
+  <p class="subtitle">Request deletion of your account and associated data from the Binayak Store apps — no login or app install required.</p>
 
   <div class="card">
     <h2>What gets deleted</h2>
@@ -128,7 +128,7 @@
       </select>
 
       <label for="email">Account email or phone number</label>
-      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      <input type="text" id="email" name="email" placeholder="you@example.com or 98XXXXXXXX" required>
 
       <label for="details">Additional details (optional)</label>
       <textarea id="details" name="details" rows="3" placeholder="Anything that helps us find your account"></textarea>
