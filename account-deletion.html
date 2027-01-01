@@ -92,6 +92,23 @@
     color: var(--muted);
     margin-top: 10px;
   }
+  .send { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 20px; }
+  .send:focus { outline: none; }
+  .send label { margin-top: 24px; }
+  .send[hidden] { display: none; }
+  .send a.btn {
+    display: block;
+    margin-top: 12px;
+    padding: 13px;
+    border: 1px solid var(--accent-dark);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--accent-dark);
+  }
+  .send a.primary { background: var(--accent-dark); color: #fff; }
+  .send textarea { min-height: 150px; }
   .footer {
     text-align: center;
     color: var(--muted);
@@ -126,9 +143,20 @@
       <label for="details">Additional details (optional)</label>
       <textarea id="details" name="details" rows="3" placeholder="Anything that helps us find your account"></textarea>
 
-      <button type="submit">Submit deletion request</button>
-      <p class="note">This opens your email client with a pre-filled deletion request. We typically process requests within 30 days and will confirm by email once complete.</p>
+      <button type="submit">Continue</button>
+      <p class="note">Next, you choose how to send the request. We typically process requests within 30 days and will confirm by email once complete.</p>
     </form>
+
+    <div id="send" class="send" tabindex="-1" hidden>
+      <h2>Send your request</h2>
+      <p>Your request is not sent yet. Choose one option, then press Send in your email:</p>
+      <a id="gmail" class="btn primary" target="_blank" rel="noopener">Open in Gmail</a>
+      <a id="mailapp" class="btn">Open my email app</a>
+      <label for="message">Or copy this message and email it to binayakmandikhatar@gmail.com</label>
+      <textarea id="message" readonly></textarea>
+      <button type="button" id="copy">Copy message</button>
+      <p id="copied" class="note" role="status"></p>
+    </div>
   </div>
 
   <div class="footer">
@@ -137,20 +165,40 @@
 </div>
 
 <script>
-  document.getElementById('deletion-form').addEventListener('submit', function (e) {
+  const SUPPORT_EMAIL = 'binayakmandikhatar@gmail.com';
+  const byId = function (id) { return document.getElementById(id); };
+
+  // Browsers do nothing, silently, when no email app is set up, so the
+  // customer picks how to send instead of being sent straight to mailto:.
+  byId('deletion-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    const email = document.getElementById('email').value;
-    const details = document.getElementById('details').value;
-
-    const subject = encodeURIComponent('Account Deletion Request - Binayak Store');
-    const body = encodeURIComponent(
+    const subject = 'Account Deletion Request - Binayak Store';
+    const body =
       'App: Binayak Store (customer app)\n' +
-      'Account email/phone: ' + email + '\n' +
-      'Details: ' + (details || 'N/A') + '\n\n' +
-      'I am requesting permanent deletion of my account and associated data.'
-    );
+      'Account email/phone: ' + byId('email').value.trim() + '\n' +
+      'Details: ' + (byId('details').value.trim() || 'N/A') + '\n\n' +
+      'I am requesting permanent deletion of my account and associated data.';
+    const su = encodeURIComponent(subject);
+    const bo = encodeURIComponent(body);
 
-    window.location.href = 'mailto:binayakmandikhatar@gmail.com?subject=' + subject + '&body=' + body;
+    byId('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' +
+      encodeURIComponent(SUPPORT_EMAIL) + '&su=' + su + '&body=' + bo;
+    byId('mailapp').href = 'mailto:' + SUPPORT_EMAIL + '?subject=' + su + '&body=' + bo;
+    byId('message').value = 'Subject: ' + subject + '\n\n' + body;
+    byId('copied').textContent = '';
+    byId('send').hidden = false;
+    byId('send').scrollIntoView({ behavior: 'smooth' });
+    byId('send').focus({ preventScroll: true });
+  });
+
+  byId('copy').addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(byId('message').value);
+      byId('copied').textContent = 'Copied. Now paste it into an email and send it.';
+    } catch (_) {
+      byId('message').select();
+      byId('copied').textContent = 'Could not copy automatically. Copy the selected text above.';
+    }
   });
 </script>
 </body>
